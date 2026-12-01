@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1c1d1d">
-  <meta name="description" content="Маршрут по Китаю на 16 дней: Пекин, Чунцин, Чжанцзяцзе и Сиань.">
+  <meta name="description" content="Маршрут по Китаю на 15 дней: Пекин, Чунцин, Чжанцзяцзе и Сиань.">
   <title>Китай по дням — маршрут на 16 дней</title>
   <style>
     :root {
@@ -13,7 +13,8 @@
       --text: #f4f2ef;
       --muted: #bebcb7;
       --line: #40413f;
-      --accent: #dc9b8e;
+      --accent: #ff8b80;
+      --link: #dc9b8e;
       --pad: clamp(1.2rem, 5vw, 2.75rem);
       font-family: system-ui, -apple-system, sans-serif;
       -webkit-text-size-adjust: 100%;
@@ -24,6 +25,7 @@
     body { background: var(--ground); color: var(--text); font-size: 1rem; line-height: 1.5; }
     a { color: inherit; text-underline-offset: .22em; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    a:focus-visible { outline-color: var(--link); }
 
     .wrap { width: min(100%, 56rem); margin-inline: auto; padding-inline: var(--pad); }
     .cover { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(19rem, 73vw, 28rem); }
@@ -36,9 +38,10 @@
       background: linear-gradient(0deg, #1c1d1d 0%, rgb(28 29 29 / .9) 18%, rgb(28 29 29 / .37) 55%, transparent 83%);
     }
     .cover-copy { padding-block: 6rem 1.15rem; min-width: 0; max-width: 100%; }
-    .cover time { display: block; color: #f0a99c; font-size: .88rem; font-weight: 660; }
+    .cover time { display: block; color: #ff9b93; font-size: 1rem; font-weight: 700; text-shadow: 0 1px 4px rgb(0 0 0 / .65); }
     h1 { margin-block: .28rem .48rem; font-size: clamp(2.5rem, 10.7vw, 5.3rem); line-height: .98; letter-spacing: -.07em; font-weight: 760; }
     .cover p { max-width: 34ch; color: #e9e6df; font-size: 1rem; line-height: 1.4; }
+    .cover p.cover-legend { margin-top: .55rem; }
     .cover p.cover-rate { margin-top: .48rem; color: #e7c1b9; font-size: .88rem; }
 
     main { padding-block: .75rem 2.55rem; }
@@ -51,14 +54,14 @@
       margin-bottom: 1.45rem;
     }
     .cities a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; font-weight: 610; text-decoration: none; }
-    .cities a:hover, .cities a:focus-visible { color: var(--accent); text-decoration: underline; }
+    .cities a:hover, .cities a:focus-visible { color: var(--link); text-decoration: underline; }
     section { scroll-margin-top: .9rem; }
     section + section { margin-top: 1.75rem; }
     h2 { margin-bottom: .7rem; font-size: clamp(1.5rem, 5.8vw, 2rem); line-height: 1.14; letter-spacing: -.036em; }
     .hotels { display: grid; gap: .65rem; margin: 0 0 .85rem; padding: 0; list-style: none; }
     .hotel-name { display: block; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
     .hotel-meta { margin-top: .18rem; color: var(--muted); font-size: .92rem; line-height: 1.5; }
-    .hotel-meta a { color: var(--accent); }
+    .hotel-meta a { color: var(--link); }
     .hotel-detail { display: inline-block; white-space: nowrap; }
     details { border-top: 1px solid var(--line); }
     details:last-child { border-bottom: 1px solid var(--line); }
@@ -94,8 +97,9 @@
     .stops ol { margin: 0; padding-inline-start: 1.4rem; }
     .stops ol li + li { margin-top: .45rem; }
     .stops ol li::marker { color: var(--muted); }
+    .stops ol a { color: var(--link); }
     .booking { list-style: none; margin: 0; padding: 0; }
-    .booking a { display: flex; align-items: center; width: fit-content; min-height: 1.875rem; color: var(--accent); font-size: .91rem; font-weight: 620; }
+    .booking a { display: flex; align-items: center; width: fit-content; min-height: 1.875rem; color: var(--link); font-size: .91rem; font-weight: 620; }
 
     footer { border-top: 1px solid var(--line); }
     .footer-content { display: flex; align-items: center; justify-content: space-between; column-gap: .7rem; flex-wrap: wrap; min-height: 4.3rem; padding-block: .45rem; }
@@ -122,18 +126,19 @@
       <time datetime="2026-09">14–29 сентября 2026</time>
       <h1>Китай</h1>
       <p>Пекин, Чунцин, Чжанцзяцзе и Сиань. Основные места, переезды и ссылки на билеты.</p>
+      <p class="cover-legend">⭐ — рекомендуем</p>
       <p class="cover-rate">Курс в поездке: ¥&nbsp;1 = 12,46&nbsp;₽</p>
     </div>
   </header>
 
   <main class="wrap">
-    <nav class="cities" aria-label="Города маршрута">
+    <!-- <nav class="cities" aria-label="Города маршрута">
       <a href="#beijing">Пекин</a>
       <a href="#chongqing">Чунцин</a>
       <a href="#wulingyuan">Улинъюань</a>
       <a href="#zhangjiajie">Чжанцзяцзе</a>
       <a href="#xian">Сиань</a>
-    </nav>
+    </nav> -->
 
       <section id="beijing" aria-labelledby="beijing-title">
         <h2 id="beijing-title">Пекин</h2>
@@ -167,7 +172,7 @@
           </summary>
           <div class="stops">
             <ul class="booking" aria-label="Бронирование">
-              <li><a href="https://www.trip.com/t/KdztF3jTOX2">Трансфер и билеты Mutianyu Great Wall на Trip.com <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://ru.trip.com/things-to-do/detail/18031830/?Allianceid=10966915&SID=333095015&trip_sub1=&trip_sub3=D21741967">Трансфер и билеты Mutianyu Great Wall на Trip.com <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
         </details>
@@ -220,7 +225,7 @@
               <a class="hotel-detail" href="https://ru.trip.com/hotels/chongqing-hotel-detail-78470411/aspera-high-altitude-garden-panoramic-hotel/?Allianceid=10966915&SID=333095015&trip_sub1=&trip_sub3=D21740945" aria-label="ASPERA High-Altitude Garden Panoramic Hotel на Trip.com">Trip.com <span aria-hidden="true">↗</span></a>
               <span class="hotel-detail"><span aria-hidden="true">·</span> 4&nbsp;ночи</span>
               <span class="hotel-detail"><span aria-hidden="true">·</span> 4&nbsp;988&nbsp;₽ за ночь</span>
-              <span class="hotel-detail"><span aria-hidden="true">·</span> ⭐Рекомендуем</span>
+              <span class="hotel-detail"><span aria-hidden="true">·</span> <span role="img" aria-label="Рекомендуем">⭐</span></span>
             </p>
           </li>
         </ul>
@@ -232,10 +237,13 @@
           </summary>
           <div class="stops">
             <ol>
-              <li>Чунцинский зоопарк</li>
+              <li><a href="https://www.trip.com/travel-guide/attraction/chongqing/chongqing-zoo-78160/?Allianceid=10966915&SID=333095015&trip_sub1=&trip_sub3=D21742030">Чунцинский зоопарк Trip.com <span aria-hidden="true">↗</span></a></li>
               <li>Станция Лицзыба (Liziba)</li>
               <li>Eling Park</li>
-              <li>Luohan Temple</li>
+              <li>Eling Second Factory, Testbed2</li>
+              <li>Baixiangju</li>
+              <!-- ОБНОВИТЬ ССЫЛКУ -->
+              <li><a href="https://www.trip.com/">Круиз по реке Trip.com <span aria-hidden="true">↗</span></a></li>
             </ol>
           </div>
         </details>
@@ -250,8 +258,8 @@
               <li>Ворота Тунъюаньмэнь (Tongyuanmen)</li>
               <li>Mountain City Trail</li>
               <li>Shibati</li>
-              <li>Куйсинлоу</li>
-              <li>Шоу дронов</li>
+              <li>Kuixinglou</li>
+              <li>Шоу дронов из BrewPort Bistro</li>
             </ol>
           </div>
         </details>
@@ -266,11 +274,9 @@
               <li>Храм Лаоцзюньдун (Laojundong) на горе Наньшань</li>
               <li>Квартал Longmenhao</li>
               <li>Квартал Xiahaoli</li>
-              <li>Смотровая и Cloud Walk в Raffles City</li>
+              <li>Luohan Temple</li>
+              <li><a href="https://www.trip.com/travel-guide/attraction/chongqing/exploration-deck-viewing-gallery-78586000/?Allianceid=10966915&SID=333095015&trip_sub1=&trip_sub3=D21742142">Cloud Walk в Raffles City на Trip.com <span aria-hidden="true">↗</span></a></li>
             </ol>
-            <ul class="booking" aria-label="Бронирование">
-              <li><a href="https://www.trip.com">Билеты на смотровую Raffles City</a></li>
-            </ul>
           </div>
         </details>
       </section>
@@ -280,8 +286,9 @@
           <li>
             <strong class="hotel-name">Cloud Bamboo Retreat</strong>
             <p class="hotel-meta">
-              <a class="hotel-detail" href="https://www.trip.com" aria-label="Cloud Bamboo Retreat на Trip.com">Trip.com <span aria-hidden="true">↗</span></a>
+              <a class="hotel-detail" href="https://ru.trip.com/hotels/zhangjiajie-hotel-detail-110421765/cloud-bamboo-retreat-avatar-mountains-3-min-walk-to-the-zhangjiajie-forest-park/?Allianceid=10966915&SID=333095015&trip_sub1=&trip_sub3=D21742254" aria-label="Cloud Bamboo Retreat на Trip.com">Trip.com <span aria-hidden="true">↗</span></a>
               <span class="hotel-detail"><span aria-hidden="true">·</span> 4&nbsp;ночи</span>
+              <span class="hotel-detail"><span aria-hidden="true">·</span> 5&nbsp;416&nbsp;₽ за ночь</span>
             </p>
           </li>
         </ul>
@@ -292,17 +299,32 @@
             <span class="indicator" aria-hidden="true"></span>
           </summary>
           <div class="stops">
-            <ol>
-              <li>Поезд Чунцин → Чжанцзяцзе</li>
-            </ol>
             <ul class="booking" aria-label="Бронирование">
-              <li><a href="https://www.trip.com/trains/china/route/chongqing-to-zhangjiajie-west/">Поезд до Чжанцзяцзе</a></li>
+              <li><a href="https://ru.trip.com/trains/tt-common/ttlist?departurecitycode=CN001CQW&arrivalcitycode=CN001DIQ&Allianceid=10966915&SID=333095015&trip_sub1=&trip_sub3=D21742394">Поезд Чунцин → Чжанцзяцзе на Trip.com <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
         </details>
         <details>
           <summary>
             <time datetime="2026-09-22">День 9</time>
+            <span class="day"><strong>Национальный парк · нижний маршрут</strong></span>
+            <span class="indicator" aria-hidden="true"></span>
+          </summary>
+          <div class="stops">
+            <ol>
+              <li>Средний вход (Middle Gate)</li>
+              <li>Ручей Золотой кнут (Golden Whip Stream)</li>
+              <li>Канатная дорога и плато Хуаншичжай (Huangshizhai)</li>
+              <li>Южный выход</li>
+            </ol>
+            <ul class="booking" aria-label="Бронирование">
+              <li><a href="https://www.trip.com">Билеты в национальный парк</a></li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <time datetime="2026-09-23">День 10</time>
             <span class="day"><strong>Национальный парк · верхний маршрут</strong></span>
             <span class="indicator" aria-hidden="true"></span>
           </summary>
@@ -321,24 +343,6 @@
         </details>
         <details>
           <summary>
-            <time datetime="2026-09-23">День 10</time>
-            <span class="day"><strong>Национальный парк · нижний маршрут</strong></span>
-            <span class="indicator" aria-hidden="true"></span>
-          </summary>
-          <div class="stops">
-            <ol>
-              <li>Средний вход (Middle Gate)</li>
-              <li>Ручей Золотой кнут (Golden Whip Stream)</li>
-              <li>Канатная дорога и плато Хуаншичжай (Huangshizhai)</li>
-              <li>Южный выход</li>
-            </ol>
-            <ul class="booking" aria-label="Бронирование">
-              <li><a href="https://www.trip.com">Билеты в национальный парк</a></li>
-            </ul>
-          </div>
-        </details>
-        <details>
-          <summary>
             <time datetime="2026-09-24">День 11</time>
             <span class="day"><strong>Большой каньон и пещера</strong></span>
             <span class="indicator" aria-hidden="true"></span>
@@ -348,11 +352,9 @@
               <li>Большой каньон Чжанцзяцзе</li>
               <li>Стеклянный мост</li>
               <li>Зиплайн</li>
-              <li>Лодка по озеру Шэньцюань</li>
             </ol>
             <ul class="booking" aria-label="Бронирование">
               <li><a href="https://www.trip.com">Билеты в Большой каньон</a></li>
-              <li><a href="https://www.trip.com">Билеты в пещеру Хуанлун</a></li>
             </ul>
           </div>
         </details>
@@ -395,7 +397,6 @@
           </summary>
           <div class="stops">
             <ol>
-              <li>Гора Цисин (Qixing Mountain)</li>
               <li>Виа-феррата Line 1 · Sky Ladder</li>
             </ol>
             <ul class="booking" aria-label="Бронирование">
